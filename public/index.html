@@ -1,29 +1,20 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111827">
-  <title>Secure Login System</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
-</head>
-<body>
-  <main class="shell">
-    <header class="top"><div class="mark">S</div><div><p class="eyebrow">SECURITY PROJECT</p><h1>Secure Login System</h1></div><span class="status"><i></i> Protected demo</span></header>
-    <section class="intro"><p class="eyebrow">ACCOUNT ACCESS</p><h2>Welcome back.</h2><p>Create a demo account or sign in to view your protected profile.</p></section>
-    <section class="panel">
-      <div class="tabs"><button class="tab active" data-mode="login" type="button">Sign in</button><button class="tab" data-mode="register" type="button">Create account</button></div>
-      <form id="auth-form">
-        <label for="username">Username</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" required placeholder="e.g. cyber_student">
-        <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="72" required placeholder="At least 10 characters">
-        <p class="hint">Use a unique demo password. Do not use a password from your personal accounts.</p>
-        <button class="primary" id="submit" type="submit">Sign in securely <span>→</span></button>
-      </form>
-      <p id="message" class="message" role="status" aria-live="polite"></p>
-      <section id="profile" class="profile" hidden><div class="avatar">✓</div><h3>You're signed in</h3><p>Welcome, <strong id="profile-name"></strong>.</p><p class="hint">This protected area is available only to your active session.</p><button id="logout" class="secondary" type="button">Sign out</button></section>
-    </section>
-    <footer><span>Built for learning secure authentication</span><span>HTTPS recommended in production</span></footer>
-  </main>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18"><meta name="description" content="Secure Login System educational authentication app">
+<title>Secure Login System</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head><body><main class="shell">
+<header class="topbar"><a class="brand" href="/"><b class="brand-mark">S</b> SECURE<span>LOGIN</span></a><span class="status"><i></i> AUTHENTICATION PORTAL</span></header>
+<section class="hero"><div class="eyebrow">IDENTITY • PRIVACY • PROTECTION</div>
+<h1>Your security<br><span>starts here.</span></h1>
+<p class="intro">A secure authentication demo built with Node.js, hashed passwords, and server-side sessions.</p>
+<div class="panel"><div class="tabs"><button class="tab active" id="loginTab" type="button">Sign in</button><button class="tab" id="registerTab" type="button">Create account</button></div>
+<div id="authView"><form id="authForm">
+<label for="username">Username</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Your username" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="72" placeholder="At least 10 characters" required>
+<button class="primary" id="submitButton" type="submit">Sign in securely <span>→</span></button>
+<p class="hint">Use a sample account. Never enter a password you use elsewhere.</p></form></div>
+<div id="accountView" class="account hidden"><div class="success-mark">✓</div><p class="eyebrow">AUTHENTICATED SESSION</p><h2>Welcome, <span id="accountName"></span></h2><p>Your demo account is signed in.</p><button class="secondary" id="logoutButton" type="button">Sign out</button></div>
+<p id="message" class="message" role="status" aria-live="polite"></p></div></section>
+<footer><span>SECURE LOGIN SYSTEM</span><span>EDUCATIONAL PROJECT • HTTPS RECOMMENDED</span></footer>
+</main></body></html>

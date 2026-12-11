@@ -1,0 +1,11 @@
+const form=document.getElementById("authForm"),loginTab=document.getElementById("loginTab"),registerTab=document.getElementById("registerTab"),submitButton=document.getElementById("submitButton"),message=document.getElementById("message"),authView=document.getElementById("authView"),accountView=document.getElementById("accountView");
+let mode="login";
+function setMessage(text,good=false){message.textContent=text;message.className=good?"message good":"message";}
+function setMode(next){mode=next;loginTab.classList.toggle("active",mode==="login");registerTab.classList.toggle("active",mode==="register");document.getElementById("password").autocomplete=mode==="login"?"current-password":"new-password";submitButton.innerHTML=mode==="login"?'Sign in securely <span>→</span>':'Create account <span>→</span>';setMessage("");}
+loginTab.addEventListener("click",()=>setMode("login"));registerTab.addEventListener("click",()=>setMode("register"));
+async function request(url,body){const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed.");return data;}
+function showAccount(username){authView.classList.add("hidden");accountView.classList.remove("hidden");document.getElementById("accountName").textContent=username;setMessage("");}
+function showAuth(){accountView.classList.add("hidden");authView.classList.remove("hidden");}
+form.addEventListener("submit",async event=>{event.preventDefault();const username=form.username.value.trim(),password=form.password.value;submitButton.disabled=true;setMessage(mode==="login"?"Signing in…":"Creating your account…");try{const result=await request(mode==="login"?"/api/login":"/api/register",{username,password});form.reset();showAccount(result.username);}catch(error){setMessage(error.message);}finally{submitButton.disabled=false;}});
+document.getElementById("logoutButton").addEventListener("click",async()=>{try{await request("/api/logout",{});showAuth();setMode("login");setMessage("You have signed out.",true);}catch(error){setMessage(error.message);}});
+fetch("/api/me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(user=>{if(user)showAccount(user.username);}).catch(()=>{});
